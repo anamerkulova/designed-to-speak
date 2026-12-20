@@ -158,6 +158,6 @@ header :focus-visible,footer :focus-visible,.hero :focus-visible,.pagehead :focu
 .tile:focus-visible{outline:3px solid #1F7F73;outline-offset:3px}
 .caption{font-size:15px;color:#CFC9C0;margin:14px 0 0;text-align:center}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:600px){.tile{font-size:18px;padding:7px 11px 8px}.guide{left:14px;right:14px}}
-@media (max-width:420px){.tile{font-size:16px;padding:6px 9px 7px}}
+/* Phones: no word magnets, the hero is text only */
+@media (max-width:600px){.hero-magnets{display:none}}
 @media (prefers-reduced-motion:reduce){.tile.wob{animation:none}.tile.settle,.tile.lift{transition:none}}
