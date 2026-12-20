@@ -1,0 +1,163 @@
+/* Designed to Speak — site styles. Fonts are hosted in /fonts, nothing loads from Google. */
+@font-face{font-family:'David Libre';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/david-libre-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'David Libre';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/david-libre-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'David Libre';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/david-libre-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/source-serif-4-latin-400-italic.woff2) format('woff2')}
+
+:root{
+  --ink:#1C1C1C; --paper:#FAFAF8; --dark:#2B2320; --tint:#F1EEE8;
+  --accent:#B5654A; --accent-light:#E59A7C; --teal:#3DC1B0; --teal-dark:#1F7F73; --link:#A3532F; --muted:#4A4A45; --body:#3A3A36;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal-dark);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--paper);color:var(--ink);padding:12px 16px;z-index:10}
+.skip:focus{left:8px;top:8px}
+
+h1,h2,h3,.display{font-family:'David Libre',serif;font-weight:500}
+
+/* Buttons: all the same size */
+.btn,.btn2{display:inline-block;text-decoration:none;font-family:'Source Serif 4',serif;font-weight:600;font-size:17px;padding:14px 26px;border-radius:6px;width:270px;max-width:100%;text-align:center}
+.btn{background:var(--paper);color:var(--ink)}
+.btn:hover{background:var(--teal);color:var(--ink)}
+.btn2{background:var(--ink);color:var(--paper)}
+.btn2:hover{background:var(--teal);color:var(--ink)}
+
+/* Header */
+.dark{background:var(--dark);color:var(--paper)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:28px var(--pad)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:48px;height:48px}
+.brand span{font-family:'David Libre',serif;font-size:26px;font-weight:500}
+.nav{display:flex;flex-wrap:wrap;gap:8px 28px}
+.nav a{text-decoration:none;font-size:17px}
+.nav a:hover{color:var(--teal);text-decoration:underline}
+
+/* Hero */
+.hero{max-width:1200px;margin:0 auto;padding:56px var(--pad) 112px;display:flex;flex-wrap:wrap;align-items:center;gap:40px}
+.hero-text{flex:1 1 480px;min-width:0}
+.hero h1{font-size:clamp(44px,7vw,72px);line-height:1.06;margin:0 0 28px}
+.rule{width:96px;height:6px;background:var(--accent)}
+.hero .rule{margin-bottom:32px}
+.hero p{font-size:clamp(20px,2.4vw,24px);line-height:1.5;margin:0 0 40px;max-width:600px;color:#E8E3DC}
+
+/* Offers */
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--pad)}
+#offers{padding-top:96px;padding-bottom:40px}
+#offers h2{font-size:clamp(34px,5vw,44px);margin:0 0 40px}
+.offer{border-top:3px solid var(--ink);padding:36px 0;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center}
+.offer:last-child{border-bottom:3px solid var(--ink)}
+.num{font-family:'David Libre',serif;font-size:64px;line-height:1;color:var(--accent);flex:0 0 80px}
+.offer-body{flex:1 1 380px;min-width:0}
+.kicker{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.offer h3{font-size:32px;margin:0 0 10px}
+.offer p{font-size:19px;line-height:1.55;margin:0;color:var(--body)}
+
+/* About */
+#about{max-width:1100px;margin:0 auto;padding:72px var(--pad) 96px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.photo{width:240px;height:240px;border-radius:50%;background:#EFEDE8;object-fit:cover;flex:0 0 auto}
+.about-text{flex:1 1 380px;min-width:0}
+.about-text h2{font-size:40px;margin:0 0 16px}
+.about-text p{font-size:21px;line-height:1.6;margin:0 0 16px;color:var(--body)}
+
+/* Testimonials */
+#stories{background:var(--tint);border-top:3px solid var(--ink)}
+#stories .wrap{padding-top:88px;padding-bottom:96px}
+#stories h2{font-size:clamp(34px,5vw,44px);margin:0 0 56px}
+.quote{margin:0}
+.mark{font-family:'David Libre',serif;font-size:80px;line-height:.6;color:var(--accent);height:40px}
+.quote p{font-size:20px;line-height:1.65;margin:0 0 16px;color:#2B2B28}
+.who{font-family:'David Libre',serif;font-size:24px;margin-top:8px}
+.role{font-size:16px;color:var(--muted);margin-top:2px}
+.featured{max-width:860px;margin-bottom:64px}
+.pair{display:flex;flex-wrap:wrap;gap:48px;border-top:3px solid var(--ink);padding-top:48px}
+.pair .quote{flex:1 1 380px;min-width:0}
+
+/* Contact + footer */
+#contact{text-align:center;max-width:800px;margin:0 auto;padding:96px var(--pad)}
+#contact h2{font-size:clamp(36px,5vw,48px);margin:0 0 16px}
+#contact .rule{margin:0 auto 28px}
+#contact p{font-size:21px;line-height:1.55;margin:0 0 32px;color:#E8E3DC}
+footer{padding:24px var(--pad);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:15px;color:#CFC9C0;border-top:1px solid #4A3E38}
+footer a{color:var(--accent-light)}
+footer a:hover{color:var(--teal)}
+footer a:hover{color:var(--paper)}
+
+/* Legal page */
+.legal{max-width:760px;margin:0 auto;padding:64px var(--pad) 96px}
+.legal h1{font-size:clamp(36px,5vw,48px);margin:0 0 12px}
+.legal h2{font-size:34px;margin:56px 0 12px;padding-top:24px;border-top:3px solid var(--ink)}
+.legal h3{font-size:24px;margin:32px 0 8px}
+.legal p,.legal li{font-size:18px;line-height:1.65;color:var(--body)}
+.legal ul{padding-left:22px}
+.legal table{border-collapse:collapse;width:100%;margin:16px 0;font-size:16px}
+.legal th,.legal td{border:1px solid #CFC9C0;padding:10px 12px;text-align:left;vertical-align:top}
+.legal th{background:var(--tint)}
+.legal .small{font-size:15px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Story Project page */
+.pagehead{max-width:1100px;margin:0 auto;padding:40px var(--pad) 96px}
+.pagehead h1{font-size:clamp(44px,7vw,68px);line-height:1.06;margin:0 0 28px;max-width:820px}
+.pagehead .rule{margin-bottom:32px}
+.pagehead p{font-size:clamp(20px,2.4vw,24px);line-height:1.5;margin:0 0 40px;max-width:680px;color:#E8E3DC}
+.section{padding:80px 0 0}
+.section h2{font-size:clamp(32px,4.5vw,40px);margin:0 0 24px}
+.section p,.section li{font-size:20px;line-height:1.6;color:var(--body)}
+.section ul{padding-left:22px;max-width:760px}
+.section li{margin-bottom:10px}
+.section>p{max-width:760px;margin:0 0 16px}
+.steps{list-style:none;padding:0!important;margin:0;max-width:760px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:24px;align-items:flex-start;border-top:3px solid var(--ink);padding:22px 0;margin:0!important}
+.steps li:last-child{border-bottom:3px solid var(--ink)}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:'David Libre',serif;font-size:28px;line-height:1.2;color:var(--accent);flex:0 0 52px}
+.steps strong{font-family:'David Libre',serif;font-weight:500;font-size:28px;line-height:1.2;color:var(--ink);display:block;margin-bottom:4px}
+.faq{max-width:760px}
+.faq details{border-top:3px solid var(--ink);padding:20px 0}
+.faq details:last-child{border-bottom:3px solid var(--ink)}
+.faq summary{font-family:'David Libre',serif;font-size:24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:28px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:14px 0 0;font-size:19px}
+.cta-band{text-align:center;max-width:800px;margin:0 auto;padding:88px var(--pad)}
+.cta-band h2{font-size:clamp(34px,5vw,44px);margin:0 0 16px}
+.cta-band .rule{margin:0 auto 28px}
+.cta-band p{font-size:21px;line-height:1.55;margin:0 0 32px;color:#E8E3DC}
+.textlink{display:inline-block;margin-left:0;font-size:18px;color:var(--accent-light)}
+.textlink:hover{color:var(--teal)}
+.textlink:hover{color:var(--paper)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+
+/* Links: teal appears only on hover.
+   On light backgrounds, text links are deep terracotta (5.2:1 on paper). On dark backgrounds they are light terracotta (6.8:1).
+   Hover fills with teal under dark text (7.7:1). The focus ring is dark teal on light (4.6:1) and bright teal on dark (6.9:1). */
+main a:not(.btn):not(.btn2),.legal a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+main a:not(.btn):not(.btn2):hover,.legal a:hover{background:var(--teal);color:var(--ink)}
+header :focus-visible,footer :focus-visible,.hero :focus-visible,.pagehead :focus-visible,.cta-band :focus-visible{outline-color:var(--teal)}
+
+/* Word magnets (hero) */
+.hero-magnets{flex:0 1 540px;min-width:0}
+.board{position:relative;background:#F1EEE8;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;touch-action:pan-y;color:#1C1C1C}
+.guide{position:absolute;left:26px;right:26px;border-bottom:2px dashed #CFC8BB;pointer-events:none}
+.tile{position:absolute;margin:0;font-family:'David Libre',Georgia,serif;font-weight:500;font-size:21px;line-height:1.2;padding:8px 14px 9px;border-radius:6px;border:1px solid rgba(28,28,28,.16);color:#1C1C1C;background:#fff;box-shadow:0 1px 0 rgba(28,28,28,.2),0 3px 6px rgba(28,28,28,.12);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transform:rotate(var(--r,0deg));white-space:nowrap}
+.tile.v{background:#F6DFD4}
+.tile.n{background:#D4EFEA}
+.tile.x{background:#1C1C1C;color:#FAFAF8;border-color:#1C1C1C}
+.tile.lift{cursor:grabbing;transform:rotate(0deg) scale(1.08);box-shadow:0 10px 22px rgba(28,28,28,.28);transition:transform .12s,box-shadow .12s}
+.tile.settle{transition:left .2s ease,top .2s ease}
+.tile.wob{animation:wob .38s ease-out}
+@keyframes wob{0%{transform:rotate(calc(var(--r,0deg) - 5deg))}45%{transform:rotate(calc(var(--r,0deg) + 3deg))}100%{transform:rotate(var(--r,0deg))}}
+.tile:focus-visible{outline:3px solid #1F7F73;outline-offset:3px}
+.caption{font-size:15px;color:#CFC9C0;margin:14px 0 0;text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.tile{font-size:18px;padding:7px 11px 8px}.guide{left:14px;right:14px}}
+@media (max-width:420px){.tile{font-size:16px;padding:6px 9px 7px}}
+@media (prefers-reduced-motion:reduce){.tile.wob{animation:none}.tile.settle,.tile.lift{transition:none}}
